@@ -1,0 +1,280 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Задача коммивояжёра</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#1c2038;font:16px/1.5 "Segoe UI",Arial,sans-serif;--v:#6346dc;--line:#e2e4ee;--soft:#f1eeff;--muted:#646b81}
+main,nav{max-width:1160px;width:94%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}nav,.flex,button,.tabs,.route{display:flex;align-items:center;gap:10px}nav{height:68px}nav strong{font-size:19px;letter-spacing:-.6px}nav span{padding-left:17px;border-left:1px solid var(--line);margin-left:7px}.push{margin-left:auto}button,select,input{font:inherit;color:inherit;border:1px solid #dcdfea;background:white;border-radius:9px;height:40px}button,select{cursor:pointer;padding:0 14px;font-weight:600;font-size:14px}button:hover,select:hover{background:#f5f3ff;border-color:#ad9eed}button{justify-content:center}button svg,summary svg{width:18px;height:18px}button:focus-visible,input:focus,select:focus,summary:focus-visible{outline:2px solid #9683fa;outline-offset:1px}button.flat{border:0;background:transparent;color:var(--v);padding:0 6px}button.flat:hover{background:var(--soft)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23575b70' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:15px;padding-right:35px}
+h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.35px;line-height:1.2;margin:32px 0 5px}h2{font-size:21px;letter-spacing:-.5px;margin:0}h3{font-size:17px;margin:18px 0 8px}small,nav span,.muted,label{font-size:14px;color:var(--muted)}.subtitle{color:var(--muted);margin:0 0 24px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}section,dialog{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;box-shadow:0 3px 9px #23274405}section{display:flex;flex-direction:column}.icon{color:var(--v);width:23px;height:23px}.settings{margin:18px 0 10px}.settings select:first-child{flex:1;min-width:0}.scroll{overflow:auto}#grid{display:grid;gap:6px;min-width:300px;align-items:center;text-align:center;margin:0 auto 6px}#grid b{font-size:14px;color:#686e85;font-weight:600}input{text-align:center;width:100%;min-width:0;height:37px;font-weight:500;border-radius:7px;font-variant-numeric:tabular-nums}input:disabled{background:#f2f3f8;border-color:#f2f3f8;color:#83899c;font-size:21px;opacity:1}input:invalid,.bad{border-color:#d33939}label{display:flex;align-items:center;gap:8px;margin:10px 0 16px;cursor:pointer}input[type=checkbox]{width:16px;height:16px;accent-color:var(--v);margin:0}.primary{background:var(--v);border-color:var(--v);color:white;flex:1;font-size:16px}.primary:hover{background:#5034bd}.actions{margin-top:auto}.actions button{height:46px}.chart{background:radial-gradient(#dcd9f1 .85px,transparent 1px) center/16px 16px,#f8f8fe;border-radius:13px;margin:18px 0;display:grid;place-items:center;flex:1;min-height:220px}.chart svg{width:100%;height:auto;max-height:320px}.route{flex-wrap:wrap;font-size:19px;font-weight:600;margin:5px 0 16px;gap:9px}.route span{color:#9399ae;font-weight:400}.total{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.total strong{margin-left:auto;font-size:34px;color:var(--v);line-height:1.15}.total div{overflow-wrap:anywhere}#out{display:flex;flex-direction:column;flex:1}#out.empty{align-items:center;justify-content:center;color:var(--muted);min-height:160px;text-align:center}.tag{border-radius:30px;background:#e6f8f0;color:#137554;font-size:13px;padding:4px 11px;font-weight:600;margin-left:auto}
+#report{margin:22px 0 52px;padding-top:10px}.tabs{gap:20px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;height:54px;padding:0 4px;color:var(--muted);font-size:16px}.tabs button.active{border-color:var(--v);color:var(--v)}summary{cursor:pointer;list-style:none;padding:17px 0;display:flex;align-items:center;gap:12px;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:"";width:8px;height:8px;border-right:2px solid #85899c;border-bottom:2px solid #85899c;transform:rotate(45deg);margin:0 5px 3px 2px;flex-shrink:0}details[open]>summary:after{transform:rotate(225deg);margin-top:7px}details+details{border-top:1px solid var(--line)}summary span:first-child,.mark{color:var(--v);background:var(--soft);border-radius:7px;padding:4px 10px;font-size:14px;white-space:nowrap}summary b{margin-left:auto;white-space:nowrap;font-size:15px}article{padding:0 0 20px;overflow-wrap:anywhere}p{margin:8px 0 14px}.math{background:#f6f5ff;padding:12px 15px;border-radius:9px;margin:10px 0;color:#453697;font-weight:600}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cols>div{min-width:0}table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:5px 0 12px;font-size:15px;width:100%}td,th{text-align:center;border:1px solid var(--line);padding:5px 8px;white-space:nowrap}th{background:#f5f6fb;font-weight:600}td.zero{color:var(--v);background:#f4f1ff;font-weight:600}.pick,.pick td{color:white!important;background:var(--v)!important}.tree ul{list-style:none;padding-left:28px;border-left:1px solid #c9c4e6;margin:0 0 0 12px}.tree li{position:relative;white-space:nowrap;padding:6px 0}.tree li:before{content:"";position:absolute;left:-28px;top:24px;width:24px;border-top:1px solid #c9c4e6}.tree strong{display:inline-block;background:#f2f3fa;border-radius:6px;padding:5px 10px}.tree .win{background:#dbf8ea;color:#12654a}dialog{width:min(650px,95vw);max-height:88vh;color:inherit}dialog::backdrop{background:#17173866}#error{color:#a72935}footer{margin-top:20px;color:var(--muted);font-size:14px}[hidden]{display:none!important}
+@media(max-width:900px){.cards,.cols{grid-template-columns:1fr}main,nav{max-width:640px}section{padding:17px}.cards{gap:16px}nav span{display:none}.tabs{gap:12px}.tabs button{font-size:14px}.route{gap:6px}#grid{gap:4px;min-width:270px}summary{font-size:14px;gap:6px}summary b{font-size:13px}.settings select{font-size:13px;padding-left:9px}#report{margin-top:16px}.tabs svg{display:none}h2{font-size:19px}.tag{font-size:12px}nav{gap:6px}nav button{padding:0 9px}nav strong{font-size:17px}}
+@media print{body{background:white;font-size:12pt}header,button,.settings,label,.tabs,footer,#clear,#status{display:none!important}main{width:100%}section,#report{border:0;box-shadow:none;padding:0}details>article,[hidden].tree,#steps[hidden]{display:block!important}.cards{grid-template-columns:1fr 1fr}table,.math,.chart,summary{break-inside:avoid}.scroll{overflow:visible}*{print-color-adjust:exact}td,th{padding:2px;font-size:12px}.tree ul{padding-left:15px}.tree{font-size:11px}}
+.graphBar,.keys,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.graphBar{justify-content:space-between;margin:16px 0}.keys{color:#454b64;font-size:14px}.keys b{display:inline-block;background:#efedff;border-radius:5px;width:22px;text-align:center;color:#553ec0;font-size:16px}.optimal{color:#08795e;font-weight:600}.optimal:before{content:"";display:inline-block;border-top:3px solid;margin:0 6px 4px 0;width:19px}.tools{gap:4px}.tools button{padding:0 10px;height:34px}.tools #actual{width:63px}.tools #plus,.tools #minus{font-size:19px;width:34px}#canvas{height:clamp(440px,72vh,900px);overflow:auto;border-radius:14px;border:1px solid #e1e2ee;background:radial-gradient(#dfe1f2 .8px,transparent 1px) center/18px 18px,#fafaff;overscroll-behavior-x:contain}#canvas svg{display:block;margin:auto;user-select:none}.vertex{cursor:pointer;outline:none}.vertex:hover rect,.vertex:focus-visible rect{stroke-width:3;stroke:#34247d;filter:drop-shadow(0 3px 4px #46399d30)}
+@media(max-width:520px){.tools button{padding:0 6px}.keys{gap:8px}.graphBar{gap:10px}#canvas{height:65vh}}
+@media print{.tools,#tree .muted{display:none}#tree{break-before:page}#canvas{height:auto;overflow:visible;border:none;background:white}#canvas svg{width:100%!important;height:auto!important;max-height:230mm}}
+.matrix .constant,.matrix th:nth-last-child(2):not(:first-child),.matrix tr:nth-last-child(2)>th:first-child{background:#e8f6f2;color:#11634f;font-weight:600}
+.matrix .penalty,.matrix th:last-child,.matrix tr:last-child>th:first-child{background:#ede9ff;color:#5033b5;font-weight:600}
+.matrix td,.matrix th{padding:5px 6px}
+.matrix .constant{border-color:#cfe4df}.matrix .penalty{border-color:#d9d3f0}
+@media(max-width:540px){.matrix td,.matrix th{padding:5px 3px;font-size:14px}}
+</style>
+
+<main><h1>Задача коммивояжёра</h1><p class="subtitle">Метод ветвей и границ · Задание 15</p>
+<div class="cards"><section><div class="flex"><h2 class="flex" data-icon="grid">Матрица расстояний</h2><button class="push flat" id="clear" data-icon="clear">Очистить</button></div>
+<div class="flex settings"><select id="variant" aria-label="Вариант задания"><option value="0">15.1</option><option value="-1">Своя матрица</option></select><select id="size" aria-label="Число городов"></select></div>
+<div class="scroll"><div id="grid"></div></div>
+<label><input type="checkbox" id="both">Сравнить оба порядка приведения</label><div role="alert" id="error"></div>
+<div class="flex actions"><button class="primary" id="run" data-icon="calc"><span id="actionLabel">Рассчитать</span></button><button id="reset" data-icon="reset">Сбросить</button></div></section>
+<section><div class="flex"><h2 class="flex" data-icon="route">Оптимальный маршрут</h2><span id="status" hidden class="tag">Найден</span></div><div id="out" aria-live="polite"></div></section></div>
+<section id="report" hidden><div class="tabs"><button class="active" data-icon="steps" id="stepTab">Ход решения</button><button data-icon="tree" id="treeTab">Дерево решений</button></div><div id="steps"></div><div id="tree" class="tree scroll" hidden></div></section></main>
+<dialog id="nodeInfo"></dialog>
+<script>
+
+const data=[null,[null,36,16,19,37,40,36,null,20,23,28,36,20,12,null,18,20,16,32,24,18,null,20,38,37,20,12,28,null,32,22,17,18,30,40,null],[null,4,31,23,7,10,6,null,4,10,4,4,22,10,null,20,23,26,14,6,22,null,15,35,27,10,32,39,null,16,13,10,12,27,39,null],[null,6,25,17,37,23,6,null,10,12,10,6,29,12,null,17,16,16,14,14,35,null,26,26,29,10,14,24,null,26,13,12,32,42,22,null],[null,10,16,14,10,8,4,null,36,31,25,18,8,17,null,33,12,17,6,37,34,null,28,16,6,16,39,15,null,27,12,30,32,37,30,null],[null,43,38,36,10,37,31,null,34,31,6,36,22,13,null,22,6,25,39,18,26,null,10,25,18,16,10,10,null,16,34,31,12,25,6,null],[null,22,27,4,7,23,18,null,22,4,20,18,41,43,null,12,42,21,10,10,4,null,6,12,44,37,19,12,null,24,33,43,28,10,19,null],[null,30,17,32,12,21,16,null,29,10,10,8,10,40,null,11,10,18,14,33,38,null,12,24,4,10,8,4,null,4,32,36,21,17,10,null],[null,24,34,46,12,18,45,null,41,47,12,45,18,39,null,34,12,19,31,34,30,null,4,36,16,16,12,18,null,16,17,35,16,26,10,null],[null,25,10,16,29,16,30,null,6,20,36,22,12,8,null,10,12,6,13,35,6,null,24,26,32,34,12,15,null,29,41,20,14,32,28,null],[null,31,14,37,12,17,32,null,12,24,35,36,8,10,null,14,8,12,25,35,16,null,32,25,36,32,16,31,null,42,33,24,8,23,5,null],[null,12,12,16,12,8,14,null,19,25,40,22,10,27,null,25,31,21,12,34,29,null,21,36,14,32,17,38,null,28,14,39,37,39,33,null],[null,36,12,20,42,17,33,null,10,28,18,16,18,18,null,12,18,16,34,44,14,null,47,42,33,27,12,37,null,38,31,22,10,14,43,null],[null,18,19,27,43,12,20,null,28,30,17,12,25,14,null,37,31,14,33,39,16,null,25,16,35,17,10,36,null,10,4,6,4,6,12,null],[null,16,16,16,16,16,14,null,36,39,24,30,16,29,null,42,23,31,12,33,27,null,37,34,14,15,38,25,null,39,16,25,37,29,30,null],[null,19,6,22,23,29,27,null,6,27,23,37,14,12,null,16,14,12,23,38,8,null,21,12,25,42,14,22,null,36,22,17,14,40,40,null],[null,17,20,25,42,16,27,null,23,33,27,18,20,14,null,10,27,12,30,35,22,null,14,14,40,32,25,21,null,10,14,8,10,8,10,null],[null,10,23,23,24,27,14,null,12,14,8,8,24,10,null,19,29,9,28,14,36,null,27,28,37,8,27,17,null,17,23,14,20,45,34,null],[null,16,17,22,31,14,30,null,25,23,28,12,35,16,null,23,36,12,32,36,39,null,38,18,23,41,44,35,null,18,12,10,12,10,14,null],[null,16,4,10,18,14,26,null,8,29,13,17,4,6,null,4,4,4,13,16,12,null,37,25,37,15,12,18,null,18,10,7,4,31,14,null],[null,35,20,23,20,46,14,null,25,23,14,35,33,13,null,15,16,30,32,18,19,null,20,47,12,8,12,12,null,12,24,16,27,39,18,null],[null,30,8,12,26,23,25,null,6,32,19,16,10,10,null,12,12,18,29,18,6,null,17,42,40,14,12,23,null,47,39,34,12,15,36,null],[null,23,13,10,31,27,30,null,21,8,24,37,36,27,null,14,46,43,8,10,8,null,12,10,25,38,9,6,null,29,36,31,35,12,39,null],[null,10,14,6,8,6,10,null,41,12,20,20,14,25,null,35,26,32,14,29,35,null,36,37,18,35,28,18,null,37,18,39,40,16,33,null],[null,8,16,14,16,16,18,null,38,28,44,21,18,24,null,34,30,27,18,13,39,null,23,25,10,16,14,27,null,22,16,33,45,18,31,null],[null,33,14,28,38,47,27,null,12,20,33,18,20,16,null,14,16,20,30,25,12,null,38,31,40,27,10,37,null,37,34,31,10,12,29,null],[null,26,32,26,28,6,40,null,32,35,38,10,16,5,null,30,29,6,38,27,32,null,42,12,22,31,11,12,null,6,16,12,18,14,20,null],[null,31,29,18,37,17,20,null,14,10,30,12,40,28,null,10,9,7,20,12,14,null,12,12,14,23,19,10,null,27,15,18,23,12,34,null],[null,6,14,14,14,10,10,null,19,29,38,14,10,28,null,18,29,12,14,27,28,null,18,39,18,20,36,36,null,29,14,33,37,38,34,null],[null,22,13,8,35,12,34,null,17,13,33,12,14,15,null,34,21,12,14,36,16,null,24,16,23,18,9,25,null,16,8,10,6,8,10,null],[null,40,27,35,22,14,28,null,31,38,16,6,37,28,null,41,16,10,33,22,45,null,15,10,12,35,30,13,null,8,16,18,20,18,12,null],[null,12,20,29,22,13,8,null,10,10,10,12,38,20,null,22,21,19,22,20,38,null,33,17,24,14,33,25,null,32,39,20,22,19,21,null],[null,12,43,17,27,19,10,null,10,10,12,8,21,10,null,32,36,24,36,12,35,null,19,38,19,10,30,33,null,16,22,8,34,16,30,null],[null,34,14,17,23,6,35,null,27,33,40,8,31,18,null,22,38,4,16,28,24,null,34,4,22,23,17,36,null,8,20,20,18,16,18,null],[null,12,8,14,8,10,8,null,12,15,31,31,10,34,null,42,10,28,14,30,32,null,23,42,8,27,15,40,null,34,10,38,29,26,25,null],[null,28,32,27,17,10,17,null,32,24,31,10,42,28,null,14,28,14,27,6,25,null,21,8,27,18,34,35,null,14,10,4,12,4,6,null],[null,16,28,30,23,43,12,null,6,6,12,8,39,16,null,29,36,17,34,8,10,null,29,25,34,16,38,40,null,21,26,16,15,24,19,null],[null,21,20,14,25,23,34,null,22,18,32,41,33,31,null,18,34,34,14,14,10,null,10,10,21,21,6,10,null,24,20,32,30,14,31,null],[null,37,36,35,4,9,20,null,29,33,12,21,26,29,null,34,8,9,19,16,21,null,8,35,12,16,14,12,null,10,24,33,29,22,4,null],[null,14,8,16,14,16,12,null,33,19,28,42,10,16,null,21,33,25,12,19,18,null,29,34,12,32,13,28,null,24,10,31,17,27,20,null],[null,16,39,32,27,22,14,null,12,10,12,10,18,16,null,32,35,24,34,14,40,null,40,13,28,14,39,16,null,34,33,8,34,32,12,null],[null,19,29,40,8,31,27,null,37,25,14,29,29,37,null,38,10,44,32,26,17,null,10,37,14,16,12,18,null,20,18,16,14,18,12,null],[null,18,20,29,23,44,4,null,6,10,6,10,28,18,null,28,35,45,18,16,26,null,17,42,16,18,31,24,null,33,16,14,22,37,28,null],[null,12,20,16,20,20,14,null,22,32,22,45,10,23,null,23,42,37,8,16,31,null,27,31,14,17,44,41,null,39,12,33,25,18,29,null],[null,42,15,22,33,10,36,null,22,12,14,8,16,25,null,29,13,4,32,29,22,null,21,6,37,41,11,37,null,8,8,8,6,4,6,null],[null,42,36,44,46,10,17,null,33,30,32,8,29,23,null,20,25,8,31,33,15,null,28,12,32,27,5,25,null,4,14,14,6,12,14,null],[null,34,16,36,26,38,24,null,18,26,24,27,10,18,null,14,10,14,33,17,14,null,18,16,17,22,12,26,null,33,17,20,14,35,26,null],[null,34,14,8,13,24,38,null,22,6,24,9,39,33,null,8,24,33,14,14,10,null,14,8,25,27,29,10,null,22,43,25,27,12,45,null],[null,21,19,39,16,37,30,null,32,25,20,29,28,20,null,35,20,19,6,37,7,null,12,20,8,14,8,14,null,14,29,38,28,34,12,null],[null,21,27,10,22,29,34,null,39,8,13,17,24,31,null,16,35,28,10,14,14,null,14,16,37,37,22,12,null,37,32,26,24,14,45,null],[null,10,6,8,4,4,14,null,20,35,23,25,8,28,null,33,29,7,14,20,41,null,15,37,12,21,19,23,null,12,14,28,31,24,39,null],[null,32,20,17,19,4,39,null,38,31,28,12,40,41,null,6,33,4,24,37,39,null,27,4,26,30,31,26,null,4,12,12,12,4,12,null],[null,14,44,25,13,26,16,null,20,12,16,12,19,16,null,14,22,13,28,14,34,null,22,22,41,18,37,38,null,28,21,12,20,21,33,null],[null,28,6,22,34,13,28,null,8,31,15,33,12,18,null,14,12,14,9,15,8,null,14,12,8,23,4,25,null,14,37,20,8,23,35,null],[null,30,14,6,22,5,30,null,37,10,41,24,27,33,null,12,29,11,12,16,18,null,20,12,26,38,22,12,null,30,30,25,37,6,30,null],[null,10,21,32,4,29,24,null,22,29,8,21,20,32,null,30,8,31,38,14,16,null,10,19,6,6,8,4,null,8,37,33,17,38,12,null],[null,22,35,40,28,18,40,null,33,38,29,18,30,34,null,19,31,12,21,23,39,null,16,10,29,30,29,37,null,10,16,16,20,18,12,null],[null,24,24,4,20,9,15,null,30,4,19,11,47,43,null,10,21,22,18,18,14,null,18,10,19,42,37,10,null,31,28,37,20,10,46,null],[null,16,18,14,16,16,16,null,19,36,20,45,16,31,null,24,19,34,12,40,18,null,25,36,10,24,23,23,null,27,12,40,29,19,21,null],[null,13,32,33,8,10,15,null,20,23,8,18,15,9,null,17,8,33,32,17,42,null,12,21,10,4,12,10,null,6,17,7,36,40,10,null],[null,28,17,20,32,29,9,null,36,14,27,26,25,37,null,20,35,40,12,16,16,null,20,20,8,23,37,12,null,29,29,18,16,18,47,null],[null,13,39,38,14,12,19,null,18,38,33,12,31,27,null,18,43,18,19,37,22,null,37,18,42,44,20,43,null,18,16,16,16,14,12,null],[null,18,24,27,10,30,27,null,25,21,8,30,40,28,null,31,4,7,32,25,22,null,10,18,18,16,10,10,null,10,42,33,11,22,8,null],[null,27,14,18,18,13,28,null,18,25,37,18,20,14,null,12,16,16,18,39,14,null,29,20,46,14,16,21,null,40,38,32,10,9,16,null],[null,44,43,38,20,41,37,null,22,38,18,42,38,24,null,40,14,28,34,22,25,null,20,44,10,12,8,12,null,14,22,26,27,34,18,null],[null,19,28,12,29,14,12,null,23,28,18,12,21,15,null,19,12,10,36,43,25,null,43,18,28,34,34,17,null,18,10,10,12,10,10,null],[null,7,28,25,12,27,25,null,44,40,18,30,24,26,null,24,18,34,26,15,19,null,10,12,8,6,14,12,null,10,31,28,34,44,18,null]]
+const example=[null,4,10,13,4,8,2,null,9,7,6,7,8,5,null,5,5,9,5,8,5,null,7,10,6,4,4,9,null,4,5,1,4,8,3,null]
+const range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),min=a=>Math.min(...a),inf=Infinity
+function solve(C,both=false){
+ const n=C.length,I=range(n)
+ function reduce(raw,R,S,rev){
+  let a=raw.map(r=>r.slice()),h=[],H=[],mid
+  function rows(){h=a.map(min);a=a.map((r,i)=>r.map(v=>v-h[i]))}
+  function cols(){H=S.map((_,j)=>min(a.map(r=>r[j])));a=a.map(r=>r.map((v,j)=>v-H[j]))}
+  if(raw.some(r=>min(r)===inf)||S.some((_,j)=>raw.every(r=>r[j]===inf)))return {delta:inf}
+  if(rev){cols();mid=a;rows()}else{rows();mid=a;cols()}
+  return {a,mid,h,H,delta:sum(h)+sum(H),rev}
+ }
+ function make(raw,R,S,P,B,k,t,parent=0,ban=null){
+  let x=reduce(raw,R,S,false),y=both?reduce(raw,R,S,true):x
+  let z=x.delta>=y.delta?x:y
+  return {...z,raw,R,S,P,B,k,t,ban,b:parent+z.delta,tests:both?[x.delta,y.delta]:null}
+ }
+ let root=make(C,I,I,[],[],0,0),queue=[root],steps=[]
+ while(queue.length){
+  queue.sort((x,y)=>x.b-y.b||x.R.length-y.R.length||y.k-x.k)
+  let u=queue.shift(),{a,R,S,P,B,b}=u
+  if(b===inf)break
+  if(R.length===2){
+   for(let j of [0,1]){
+    if(a[0][j]||a[1][1-j])continue
+    let extra=[[R[0],S[j]],[R[1],S[1-j]]],next=new Map([...P,...extra]),path=[0]
+    for(let i=0;i<n;i++)path.push(next.get(path[i]))
+    if(path[n]===0&&new Set(path.slice(0,n)).size===n){
+     let costs=I.map(i=>C[path[i]][path[i+1]])
+     if(sum(costs)!==b)throw Error('Ошибка сверки длины')
+     return {root,steps,u,extra,path,costs,queue}
+    }
+   }
+   continue
+  }
+  let cand=[],best
+  a.forEach((row,i)=>row.forEach((v,j)=>{
+   if(v!==0)return
+   let alpha=min(row.filter((_,l)=>l!==j)),beta=min(a.filter((_,l)=>l!==i).map(r=>r[j]))
+   let c={i,j,p:R[i],q:S[j],alpha,beta,w:alpha+beta}
+   cand.push(c)
+   if(!best||c.w>=best.w)best=c
+  }))
+  const {i,j,p,q}=best,pair=[p,q],k=steps.length+1
+  let cut=a.map(r=>r.slice());cut[i][j]=inf
+  let no=make(cut,R,S,P,[...B,pair],k,2,b)
+  let M=R.filter(v=>v!==p),N=S.filter(v=>v!==q),edges=[...P,pair]
+  let start=p,end=q,next=new Map(edges),prev=new Map(edges.map(([x,y])=>[y,x]))
+  while(prev.has(start))start=prev.get(start)
+  while(next.has(end))end=next.get(end)
+  let raw=a.filter((_,l)=>l!==i).map(r=>r.filter((_,l)=>l!==j))
+  raw[M.indexOf(end)][N.indexOf(start)]=inf
+  let yes=make(raw,M,N,edges,B,k,1,b,[end,start])
+  u.children=[yes,no];u.pair=pair
+  queue.push(yes,no)
+  steps.push({u,best,cand,yes,no,other:min(queue.map(v=>v.b))})
+ }
+ return {root,steps}
+}
+const el=id=>document.getElementById(id)
+const icons={grid:'M3 3h18v18H3z M9 3v18M15 3v18M3 9h18M3 15h18',clear:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',route:'M7 5h9a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h9M7 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',steps:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',tree:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4'}
+document.querySelectorAll('[data-icon]').forEach(x=>x.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+icons[x.dataset.icon]+'"/></svg>'))
+const V=el('variant'),sizeBox=el('size'),grid=el('grid'),out=el('out'),bothBox=el('both')
+data[0]=example
+for(let i=1;i<=66;i++)V.add(new Option('Задача 15.'+i,i))
+for(let n=3;n<=9;n++)sizeBox.add(new Option(n+' × '+n,n))
+let preset=0
+function draw(n,values=[]){
+ sizeBox.value=n
+ grid.style.gridTemplateColumns='24px repeat('+n+',minmax(34px,1fr))'
+ grid.innerHTML='<b>i / j</b>'+range(n).map(i=>'<b>'+(i+1)+'</b>').join('')
+ for(let i=0;i<n;i++){
+ grid.insertAdjacentHTML('beforeend','<b>'+(i+1)+'</b>')
+ for(let j=0;j<n;j++){
+ let x=document.createElement('input');x.disabled=i===j;x.value=x.disabled?'∞':values[i*n+j]??'';x.setAttribute('aria-label','Из '+(i+1)+' в '+(j+1));x.onfocus=()=>x.select();grid.append(x)
+ }}
+}
+function stale(msg='Нажмите «Рассчитать» или Enter, чтобы найти маршрут.'){
+ el('actionLabel').textContent='Рассчитать'
+
+ el('report').hidden=el('status').hidden=true;out.className='empty';out.textContent=msg;el('error').textContent=''
+}
+grid.oninput=e=>{V.value=-1;e.target.classList.remove('bad');stale()}
+grid.onpaste=e=>{
+ let rows=e.clipboardData.getData('text').trim().split(/\r?\n/).map(s=>s.trim().split(/[;\s]+/)),n=rows.length
+ if(n<2)return
+ e.preventDefault()
+ if(n<3||n>9||rows.some(r=>r.length!==n)){el('error').textContent='Нужна квадратная матрица от 3 × 3 до 9 × 9.';return}
+ draw(n,rows.flat());V.value=-1;stale();el("run").focus()
+}
+const F=x=>x===inf?'∞':String(x/1000).replace('.',','),pair=([p,q])=>'('+(p+1)+', '+(q+1)+')',G=u=>'G'+(u.t?['','₁','₂'][u.t]:'')+'<sup>('+u.k+')</sup>',B=u=>G(u)+' · ξ = '+F(u.b)
+function graph({path,costs}){
+ let n=costs.length,pt=range(n).map(i=>{let t=2*Math.PI*i/n-Math.PI/2;return [240+179*Math.cos(t),145+111*Math.sin(t)]})
+ let svg='<svg viewBox="0 0 480 290" role="img" aria-label="Схема маршрута с длинами переездов"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#7053e5" d="M0 0L6 3L0 6Z"/></marker></defs>'
+ pt.forEach(([x,y],i)=>{
+ let [X,Y]=pt[(i+1)%n],d=Math.hypot(X-x,Y-y),dx=(X-x)/d,dy=(Y-y)/d
+ let val=F(costs[i]),w=Math.max(32,val.length*9+12),cx=Math.max(w/2+2,Math.min(478-w/2,(x+X)/2+dy*19)),cy=Math.max(15,Math.min(275,(y+Y)/2-dx*19))
+ svg+='<line x1="'+x+'" y1="'+y+'" x2="'+(X-26*dx)+'" y2="'+(Y-26*dy)+'" stroke="#7053e5" stroke-width="2.6" marker-end="url(#arr)"/><rect x="'+(cx-w/2)+'" y="'+(cy-13)+'" width="'+w+'" height="26" rx="8" fill="white" stroke="#dfdaf8"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" fill="#51418d" font-size="16" font-weight="600">'+val+'</text>'
+ })
+ return svg+pt.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="23" fill="'+(i?'white':'#6346dc')+'" stroke="#6346dc" stroke-width="2.5"/><text text-anchor="middle" y="7" font-size="20" font-weight="700" fill="'+(i?'#4b36b7':'white')+'">'+(path[i]+1)+'</text></g>').join('')+'</svg>'
+}
+function margins(u){
+ // После удаления одного нуля минимум равен второму элементу по возрастанию.
+ const alternative=values=>values.slice().sort((x,y)=>x-y)[1]
+ return {alpha:u.a.map(alternative),beta:u.S.map((_,j)=>alternative(u.a.map(r=>r[j])))}
+}
+function table(u,arr=u.a,chosen=[]){
+ if(!arr)return 'Нет допустимого перехода в строке или столбце.'
+ const row=xs=>'<tr>'+xs.join('')+'</tr>',th=x=>'<th>'+x+'</th>'
+ const cell=(x,cls)=>'<td class="'+cls+'">'+F(x)+'</td>'
+ const stats=u.a && u.b!==inf
+ const {alpha,beta}=stats?margins(u):{}
+ const head=row([th('i / j'),...u.S.map(j=>th(j+1)),...(stats?[th('hᵢ'),th('αᵢ')]:[])])
+ const body=arr.map((r,i)=>row([th(u.R[i]+1),
+   ...r.map((v,j)=>cell(v,chosen.some(([x,y])=>x===u.R[i]&&y===u.S[j])?'pick':v===0?'zero':'')),
+   ...(stats?[cell(u.h[i],'constant'),cell(alpha[i],'penalty')]:[])
+ ])).join('')
+ const bottom=(name,values,cls)=>row([th(name),...values.map(v=>cell(v,cls))])
+ const foot=stats?bottom('Hⱼ',u.H,'constant')+bottom('βⱼ',beta,'penalty'):''
+ const note=stats&&arr!==u.a?'<small>αᵢ и βⱼ рассчитаны по приведённой матрице этого шага.</small>':''
+ return '<div class="scroll"><table class="matrix">'+head+body+foot+'</table></div>'+note
+}
+function reduction(u,chosen=[]){
+ if(u.b===inf)return '<p>Нет допустимого выезда или въезда. Ветвь исключается.</p>'
+ return (u.tests?'<p>Сначала строки — Σ = '+F(u.tests[0])+', сначала столбцы — Σ = '+F(u.tests[1])+'.</p>':'')+'<p>Сначала '+(u.rev?'столбцы, затем строки':'строки, затем столбцы')+'. Σ = '+F(sum(u.h))+' + '+F(sum(u.H))+' = '+F(u.delta)+'.</p>'+table(u,u.a,chosen)+'<details><summary>До приведения и после первого вычитания</summary>'+table(u,u.raw)+table(u,u.mid)+'</details>'
+}
+function block(num,title,b,body,open=false){return '<details '+(open?'open':'')+'><summary><span>'+num+'</span>'+title+'<b>ξ = '+F(b)+'</b></summary><article>'+body+'</article></details>'}
+function step({u,best,cand,yes,no,other},i){
+ let [r,m]=u.pair.map(x=>x+1)
+ return block('Шаг '+(i+1),'Ветвление по паре '+pair(u.pair),u.b,
+ '<p>Выбрано множество '+G(u)+' с минимальной оценкой. Включены '+(u.P.map(pair).join(', ')||'∅')+'. Запрещены ветвлением '+(u.B.map(pair).join(', ')||'∅')+'.</p><div class="cols"><div><h3>Приведённая матрица</h3>'+table(u,u.a,[u.pair])+'</div><div><h3>Штрафы нулей · (15.12)</h3><div class="scroll"><table><tr><th>(p, q)</th><th>αₚ</th><th>β<sub>q</sub></th><th>Θ</th></tr>'+cand.map(c=>'<tr class="'+(c===best?'pick':'')+'"><td>'+pair([c.p,c.q])+'</td><td>'+F(c.alpha)+'</td><td>'+F(c.beta)+'</td><td>'+F(c.w)+'</td></tr>').join('')+'</table></div></div></div><div class="math">max Θ = Θ'+pair(u.pair)+' = '+F(best.alpha)+' + '+F(best.beta)+' = '+F(best.w)+'</div><div class="cols"><div><h3>'+G(yes)+' · Включаем '+pair(u.pair)+'</h3>Удаляем строку '+r+' и столбец '+m+'. Запрещаем '+pair(yes.ban)+', чтобы избежать подцикла.'+reduction(yes)+'<div class="math">ξ = '+F(u.b)+' + '+F(yes.delta)+' = '+F(yes.b)+' &nbsp; (15.14)</div></div><div><h3>'+G(no)+' · Исключаем '+pair(u.pair)+'</h3>Заменяем c<sub>'+r+','+m+'</sub> на ∞.'+reduction(no)+'<div class="math">ξ = '+F(u.b)+' + '+F(best.w)+' = '+F(no.b)+' &nbsp; (15.13)</div></div></div>Минимальная оценка среди всех открытых ветвей равна '+F(other)+'.')
+}
+function tree(root,s){
+ const nodes=[],wide=s.steps.some(({yes,no})=>[yes,no].some(v=>F(v.b).length>7))||F(root.b).length>7
+ const w=wide?158:116, gap=w+26, pitch=144
+ // Раздвигаем поддеревья лишь настолько, чтобы их контуры не пересекались.
+ function layout(u){
+  const v={u,id:nodes.length,win:u===s.u,dx:0,left:[0],right:[0]}
+  nodes.push(v)
+  if(u.children){
+   const [a,b]=v.kids=u.children.map(layout)
+   v.win=a.win||b.win
+   let d=gap/2
+   for(let i=0;i<Math.min(a.right.length,b.left.length);i++)d=Math.max(d,(gap+a.right[i]-b.left[i])/2)
+   a.dx=-d;b.dx=d
+   for(let i=0;i<Math.max(a.left.length,b.left.length);i++){
+    v.left.push(i<a.left.length?a.left[i]-d:b.left[i]+d)
+    v.right.push(i<b.right.length?b.right[i]+d:a.right[i]-d)
+   }
+  }
+  return v
+ }
+ const top=layout(root),x0=24+w/2-min(top.left),W=x0+Math.max(...top.right)+w/2+24,H=(top.left.length-1)*pitch+112
+ let edges='',boxes=''
+ const green='#08795e',purple='#6146cd',grey='#8992a9'
+ const label=(x,y,t,c,size=15,weight=600)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+c+'">'+t+'</text>'
+ function paint(v,x,y){
+  let {u,id,win,kids}=v,final=u===s.u
+  let c=win?green:kids?purple:grey,bg=final?green:win?'#edfbf5':kids?'#f4f1ff':'white'
+  let title='G'+(u.t?['','₁','₂'][u.t]:'')+'⁽'+String(u.k).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')+'⁾'
+  let desc='G'+(u.t||'')+' ('+u.k+'), оценка '+F(u.b)+(final?', оптимум':'')
+  boxes+='<g transform="translate('+x+' '+y+')" class="vertex" tabindex="0" role="button" aria-label="'+desc+'" data-id="'+id+'"><title>'+desc+'</title><rect x="'+(-w/2)+'" y="-29" width="'+w+'" height="58" rx="18" fill="'+bg+'" stroke="'+c+'" stroke-width="'+(win?2.5:1.6)+'"/>'+label(0,-3,title,final?'white':kids?c:'#46516a',19,700)+label(0,19,'ξ = '+F(u.b),final?'white':'#26304a',16)+'</g>'
+  if(final)boxes+=label(x,y+53,'Оптимум',green,15,700)
+  if(kids)kids.forEach((child,i)=>{
+   let X=x+child.dx,Y=y+pitch,sign=i?'−':'+',line=child.win?green:child.kids?purple:grey,dir=i?1:-1
+   edges+='<path d="M'+(x+dir*15)+' '+(y+28)+' V'+(y+36)+' Q'+(x+dir*15)+' '+(y+49)+' '+(x+dir*28)+' '+(y+49)+' H'+(X-dir*13)+' Q'+X+' '+(y+49)+' '+X+' '+(y+62)+' V'+(Y-40)+'" fill="none" stroke="'+line+'" stroke-width="'+(child.win?3:2)+'" '+(i?'stroke-dasharray="6 4"':'')+'/><path d="M'+X+' '+(Y-31)+' l-5 -10 h10Z" fill="'+line+'"/><rect x="'+(X-42)+'" y="'+(y+63)+'" width="84" height="28" rx="14" fill="white" stroke="'+line+'"/>'+label(X,y+82,sign+' '+pair(u.pair),child.win?green:'#35405e',15)
+   paint(child,X,Y)
+  })
+ }
+ paint(top,x0,46)
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" aria-label="Дерево решений. Плюс означает включение, минус означает исключение.">'+edges+boxes+'</svg>'
+ const host=el('tree')
+ host.innerHTML='<div class="graphBar"><div class="keys"><span><b>+</b> Включить</span><span><b>−</b> Исключить</span>'+(s.u?'<span class="optimal">Оптимальная ветвь</span>':'')+'</div><div class="tools"><button id="minus" aria-label="Уменьшить">−</button><button id="actual" title="Исходный размер">100%</button><button id="plus" aria-label="Увеличить">+</button><button id="fit">Целиком</button><button id="saveGraph">Скачать SVG</button></div></div><div id="canvas" tabindex="0" aria-label="Граф ветвлений">'+svg+'</div><p class="muted">Нажмите на вершину, чтобы увидеть матрицу и ограничения. ξ — нижняя оценка длины.</p>'+(s.u?'<div class="math">В '+G(s.u)+' добавляем '+s.extra.map(pair).join(' и ')+'. Длина цикла равна '+F(s.u.b)+'.</div>':'')
+ let canvas=el('canvas'),pic=canvas.querySelector('svg'),scale=1
+ function zoom(z,reset=false){
+  let cx=canvas.clientWidth/2,cy=canvas.clientHeight/2
+  let px=W*scale<=2*cx?W/2:(canvas.scrollLeft+cx)/scale,py=(canvas.scrollTop+cy)/scale
+  scale=Math.max(Math.min(0.25,canvas.clientWidth/W,canvas.clientHeight/H),Math.min(3,z))
+  pic.style.width=W*scale+'px';pic.style.height=H*scale+'px'
+  canvas.scrollLeft=(reset?x0:px)*scale-cx;canvas.scrollTop=reset?0:py*scale-cy
+  el('actual').textContent=Math.round(100*scale)+'%'
+ }
+ host.start=()=>zoom(Math.max(.86,Math.min(1,(canvas.clientWidth-8)/W)),true)
+ el('minus').onclick=()=>zoom(scale/1.2);el('plus').onclick=()=>zoom(scale*1.2)
+ el('actual').onclick=()=>zoom(1,true)
+ el('fit').onclick=()=>zoom(Math.min(1,(canvas.clientWidth-8)/W,(canvas.clientHeight-8)/H),true)
+ el('saveGraph').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}))
+  link.download='Дерево решений.svg';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ }
+ function show(e){
+  let g=e.target.closest('.vertex');if(!g)return
+  let {u}=nodes[+g.dataset.id],d=el('nodeInfo')
+  d.innerHTML='<div class="flex"><h2>'+B(u)+'</h2><button class="push" onclick="this.closest(\'dialog\').close()">Закрыть</button></div><p>Включены '+(u.P.map(pair).join(', ')||'∅')+'<br>Исключены ветвлением '+(u.B.map(pair).join(', ')||'∅')+'</p>'+(u.b===inf?'<p>Недопустимая ветвь. Нет возможного въезда или выезда.</p>':'<h3>Приведённая матрица</h3>'+table(u,u.a,u.pair?[u.pair]:u===s.u?s.extra:[]))+(u===s.u?'<div class="math">Добавляем '+s.extra.map(pair).join(' и ')+'.<br>'+s.path.map(i=>i+1).join(' → ')+'</div>':u.children?'<p>Ветвление по паре '+pair(u.pair)+'.</p><button id="goStep">Открыть шаг '+u.children[0].k+'</button>':u.b===inf?'':'<p>Ветвь не выбрана для дальнейшего разбиения.</p>')
+  if(u.children)el('goStep').onclick=()=>{d.close();tab(false);let step=el('steps').children[u.children[0].k];step.open=true;step.scrollIntoView({block:'start'})}
+  d.showModal()
+ }
+ pic.onclick=show;pic.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();show(e)}}
+}
+
+
+function tab(t){el('tree').hidden=!t;el('steps').hidden=t;el('treeTab').classList.toggle('active',t);el('stepTab').classList.toggle('active',!t);if(t)el('tree').start()}
+function run(){
+ let n=+sizeBox.value,fields=[...grid.querySelectorAll('input')],bad
+ let C=range(n).map(i=>range(n).map(j=>{
+ let x=fields[i*n+j],v=x.value.trim().replace(',','.')
+ x.classList.remove('bad')
+ if(/^(∞|[-–—]|inf)$/i.test(v))return inf
+ if(!/^\d{1,6}(\.\d{1,3})?$/.test(v)){x.classList.add('bad');bad??=x;return inf}
+ return Math.round(+v*1000)
+ }))
+ if(bad){stale('Проверьте выделенные ячейки.');el('error').textContent='Введите число от 0 до 999999 (до трёх знаков после запятой) или ∞.';bad.focus();return}
+ let s=solve(C,bothBox.checked),{root,steps,u,path,costs,extra,queue}=s
+ stale('Замкнутого маршрута через все города нет.')
+ el('report').hidden=false;tab(false)
+ let html=block('Шаг 0','Приведение матрицы',root.b,'<div class="cols"><div><h3>Исходная матрица C</h3>'+table(root,C)+'</div><div><h3>Матрица C⁽⁰⁾ · (15.9)</h3>'+reduction(root)+'</div></div><div class="math">Начальная нижняя оценка ξ(G⁽⁰⁾) = '+F(root.b)+'</div><p class="muted">hᵢ и Hⱼ — минимумы, вычитаемые из строк и столбцов при приведении. Для каждого нуля исключаем его из рассмотрения и находим минимум в оставшейся части строки (αᵢ) и столбца (βⱼ). Если есть ещё один ноль, минимум равен 0. Если допустимых переходов больше нет, он равен ∞.</p>',true)+steps.map(step).join('')
+ if(u){
+ let route=path.map(x=>x+1),calc=costs.map(F).join(' + '),alt=min(queue.map(v=>v.b))
+ out.className='';el('status').hidden=false
+ out.innerHTML='<div class="chart">'+graph(s)+'</div><small>Порядок обхода</small><div class="route">'+route.join('<span>→</span>')+'</div><div class="total"><div><b>Минимальная длина</b><br><small>'+calc+'</small></div><strong>'+F(u.b)+'</strong></div>'
+ html+=block('Итог','Замыкание цикла',u.b,'<p>У '+G(u)+' минимальная оценка, а размер матрицы равен 2 × 2. К выбранным переходам '+(u.P.map(pair).join(', ')||'∅')+' добавляем '+extra.map(pair).join(' и ')+'.</p>'+table(u,u.a,extra)+'<p>Наименьшая оценка остальных ветвей равна '+F(alt)+'. '+(alt>u.b?'Оптимальный цикл единственный с точностью до выбора начала.':'Другие ветви не могут дать меньшую длину. Возможны равные по длине циклы.')+'</p><div class="math">'+route.join(' → ')+'<br>l* = '+calc+' = '+F(u.b)+' &nbsp; (15.7)</div>',true)
+ }else html+='<p>Все ветви недопустимы. Единого цикла нет.</p>'
+ el('steps').innerHTML=html;tree(root,s)
+ el('actionLabel').textContent='К шагам решения'
+ if(window.matchMedia('(max-width: 900px)').matches)out.parentElement.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function loadPreset(k){preset=k;V.value=k;draw(6,data[k]);stale()}
+V.onchange=()=>+V.value<0?el('clear').click():loadPreset(+V.value)
+el('clear').onclick=()=>{V.value=-1;draw(+sizeBox.value);stale('Заполните матрицу расстояний.');grid.querySelector('input:enabled').focus()}
+sizeBox.onchange=()=>el('clear').click()
+el('reset').onclick=()=>{bothBox.checked=false;loadPreset(preset)}
+el('run').onclick=()=>{
+ if(el('report').hidden){run();return}
+ tab(false)
+ el('report').scrollIntoView({block:'start',behavior:'smooth'})
+}
+bothBox.onchange=()=>stale()
+el('stepTab').onclick=()=>tab(false);el('treeTab').onclick=()=>tab(true)
+grid.onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();el('run').click()}
+}
+let closed=[]
+window.onbeforeprint=()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(d=>d.open=true)}
+window.onafterprint=()=>closed.forEach(d=>d.open=false)
+draw(6,example);stale()
+</script></html>
+
+
+
